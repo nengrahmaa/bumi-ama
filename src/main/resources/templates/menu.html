@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Bumi Ama</title>
+    <link rel="icon" th:href="@{/asset/logo.png}" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/default-user.css">
+    <style>
+        .card {
+            position: relative;
+            overflow: hidden;
+            height: 250px;
+            /* Set fixed height for all cards */
+            transition: transform 0.3s ease-in-out;
+            /* Smooth transition for card hover */
+        }
+
+        .card-img-top {
+            object-fit: cover;
+            /* Ensures image covers the space without stretching */
+            height: 100%;
+            /* Make sure the image fills the card */
+            transition: transform 0.3s ease-in-out;
+            /* Smooth zoom effect for image */
+        }
+
+        .card:hover .card-img-top {
+            transform: scale(1.1);
+            /* Zoom in the image when hovered */
+        }
+
+        .card-title {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            /* background: rgba(0, 0, 0, 0.6); */
+            /* Dark transparent background */
+            color: white;
+            padding: 10px;
+            text-align: center;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        /* Align the last row to the center if it has fewer than 4 items */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .col-md-3 {
+            max-width: calc(25% - 1rem);
+            /* Ensure each column occupies 25% of the row width */
+            flex: 0 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg sticky-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" th:href="@{/users/dashboard}">
+                <img th:src="@{/asset/brand.png}" alt="Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/placeType}">Outlet</a></li>
+                    <li class="nav-item"><a class="nav-link active" th:href="@{/menu}">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/about}">About</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/users/profile/{id}(id=${user.id})}">Profile</a>
+                    </li>
+                    <li class="nav-item btn btn-dark btn-custom"><a class="nav-link"
+                            th:href="@{/reservation}">Reservasi</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        <h1 class="text-center mb-4">Menu Terbaik Bumi Ama</h1>
+        <p class="text-center">Menyajikan Cita Rasa Tak Terbatas</p>
+    </div>
+    <div class="container mt-5">
+        <!-- <h1 class="text-center mb-4">Menu</h1> -->
+        <div class="row">
+            <!-- Menu Item 1 -->
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Bebek Tasik Sambal Mangga.jpeg" class="card-img-top" alt="Menu 1">
+                    <div class="card-title">Bebek Tasik Sambal Mangga</div>
+                </div>
+            </div>
+            <!-- Menu Item 2 -->
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Burayot.jpeg" class="card-img-top" alt="Menu 2">
+                    <div class="card-title">Burayot</div>
+                </div>
+            </div>
+            <!-- Menu Item 3 -->
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Empal Gentong Cirebon.jpeg" class="card-img-top" alt="Menu 3">
+                    <div class="card-title">Empal Gentong Cirebon</div>
+                </div>
+            </div>
+            <!-- Menu Item 4 -->
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Es Bandung.jpeg" class="card-img-top" alt="Menu 4">
+                    <div class="card-title">Es Bandung</div>
+                </div>
+            </div>
+            <!-- Menu Item 5 -->
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Es Doger.jpeg" class="card-img-top" alt="Menu 5">
+                    <div class="card-title">Es Doger</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Es Mamek Aceh.jpeg" class="card-img-top" alt="Menu 6">
+                    <div class="card-title">Es Mamek Aceh</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Gulai Kambing.jpeg" class="card-img-top" alt="Menu 7">
+                    <div class="card-title">Gulai Kambing</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Gurame Makcombrang.jpeg" class="card-img-top" alt="Menu 8">
+                    <div class="card-title">Gurame Makcombrang</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Ikan Bakar Jimbaran.jpeg" class="card-img-top" alt="Menu 9">
+                    <div class="card-title">Ikan Bakar Jimbaran</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Ikan Nila Pindang Gunung.jpeg" class="card-img-top" alt="Menu 10">
+                    <div class="card-title">Ikan Nila Pindang Gunung</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Kambing Bakar.jpeg" class="card-img-top" alt="Menu 11">
+                    <div class="card-title">Kambing Bakar</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Mochi Nizza Van Java.jpeg" class="card-img-top" alt="Menu 12">
+                    <div class="card-title">Mochi Nizza Van Java</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Osmatus Spicy.jpeg" class="card-img-top" alt="Menu 13">
+                    <div class="card-title">Osmatus Spicy</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Papaya Gohu.jpeg" class="card-img-top" alt="Menu 14">
+                    <div class="card-title">Papaya Gohu</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Sate Lilit Bali.jpeg" class="card-img-top" alt="Menu 15">
+                    <div class="card-title">Sate Lilit Bali</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Sate Nusantara.jpeg" class="card-img-top" alt="Menu 16">
+                    <div class="card-title">Sate Nusantara</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Sop Buntut Spesial.jpeg" class="card-img-top" alt="Menu 17">
+                    <div class="card-title">Sop Buntut Spesial</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Steak Rembige.jpeg" class="card-img-top" alt="Menu 18">
+                    <div class="card-title">Steak Rembige</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card">
+                    <img src="/asset/menu/Udang Bakar Ketumbar.jpeg" class="card-img-top" alt="Menu 19">
+                    <div class="card-title">Udang Bakar Ketumbar</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="fragment/footer :: footer"></div>
+
+
+    <button class="scroll-up-btn" id="scrollUpBtn"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Bootstrap js -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Js eksternal -->
+    <script src="/js/validasi.js"> </script>
+</body>
+
+</html>

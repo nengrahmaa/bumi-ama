@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Bumi Ama</title>
+    <link rel="icon" href="/asset/logo.png" type="image/x-icon">
+    <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+    <!-- google font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <!-- css eksternal -->
+    <link rel="stylesheet" href="/css/default-admin.css">
+</head>
+
+<body>
+    <header class="header">
+        <!-- <img src="/asset/logo.png" alt="Logo" class="logo"> -->
+        <a href="#" th:href="@{/admin/dashboard}">
+            <h1>Admin Dashboard</h1>
+        </a>
+    </header>
+    <div class="wrapper">
+        <nav class="sidebar" aria-label="Sidebar Navigation">
+            <div class="admin-info">
+                <img src="/asset/ama.jpg" alt="Admin Photo">
+                <h4>Admin Bumi Ama</h4>
+                <p>Neng Rahmawati</p>
+            </div>
+            <div class="balance-info">
+                <h4>Saldo: Rp <span th:text="${user.saldo}">Rp0</span></h4>
+            </div>
+            <div class="sidebar-sticky">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/categories">
+                            <i class="fas fa-th-list"></i> Categories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/list-placetype">
+                            <i class="fas fa-map-marker-alt"></i> Place Types
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/reservations">
+                            <i class="fas fa-calendar-alt"></i> Reservation
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" th:href="@{/admin/customer}">
+                            <i class="fas fa-users"></i> Customer
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/users/logout" onclick="confirmLogout(event)">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <main class="content">
+            <div class="container-fluid">
+                <!-- Carousel Section -->
+                <div id="carouselExampleIndicators" class="carousel slide">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0"
+                            class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+                            aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+                            aria-label="Slide 3"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="/asset/pict-3.jpeg" class="d-block w-100" alt="classic">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="/asset/pict-3a.jpeg" class="d-block w-100" alt="heritage">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="/asset/pict-7.jpeg" class="d-block w-100" alt="signature">
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+                        data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+                        data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+
+                <!-- Welcome Back Message -->
+                <div class="welcome-message">
+                    Welcome Back, <span>Admin</span>!
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/validasi.js"></script>
+</body>
+
+</html>

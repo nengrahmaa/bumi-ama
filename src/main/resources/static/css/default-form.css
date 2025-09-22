@@ -1,0 +1,189 @@
+body {
+    margin: 0;
+    height: 100vh;
+    position: relative;
+    background-image: url('/asset/bg-opening.jpeg');
+    /* Sesuaikan dengan path gambar */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Efek blur pada gambar latar belakang menggunakan elemen pseudo */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+    filter: blur(5px);
+    /* Efek blur pada latar belakang */
+    z-index: -1;
+    /* Membuat latar belakang berada di bawah konten */
+}
+
+/* Form registrasi dengan latar belakang semi transparan */
+.container {
+    background-color: rgba(249, 248, 246, 0.5);
+    /* Latar belakang semi transparan untuk form */
+    border-radius: 10px;
+    padding: 20px 40px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    /* Membuat kontainer menjadi posisi relatif untuk tombol exit */
+}
+
+.container h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #1d1e1f;
+    margin-bottom: 30px;
+}
+
+.form-label {
+    font-weight: bold;
+    color: #333;
+}
+
+.form-control {
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 15px;
+    padding: 10px;
+}
+
+.btn-primary {
+    background-color: #2f3035;
+    /* border-color: #4e73df; */
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+}
+
+.btn-primary:hover {
+    background-color: #2e59d9;
+    /* border-color: #2e59d9; */
+}
+
+.mt-3 {
+    text-align: center;
+    color: #333;
+}
+
+.alert {
+    border-radius: 10px;
+    margin-bottom: 20px;
+    padding: 10px;
+    font-size: 1rem;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Tombol Exit di pojok kanan atas */
+.btn-exit {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: #333;
+    cursor: pointer;
+}
+
+.btn-exit:hover {
+    color: #e74a3b;
+}
+
+.form-check-label{
+    font-size: small;
+    color: #716867;
+}
+/* Styling untuk section */
+/* 
+/* Styling untuk judul */
+#reservation-section h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Styling untuk form */
+#reservation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Styling label */
+#reservation-form label {
+    font-size: 12px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Styling input dan select */
+#reservation-form input,
+#reservation-form select {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #fff;
+    transition: border-color 0.3s;
+}
+
+/* Menambahkan efek focus pada input dan select */
+#reservation-form input:focus,
+#reservation-form select:focus {
+    border-color: #6d7460;
+    outline: none;
+}
+
+/* Styling untuk tombol */
+.cta-btn {
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    align-self: center;
+}
+
+/* Efek hover untuk tombol */
+.cta-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* Responsif: Menyesuaikan lebar form di perangkat kecil */
+@media (max-width: 768px) {
+    #reservation-section {
+        padding: 20px;
+        max-width: 100%;
+    }
+
+    #reservation-form {
+        gap: 10px;
+    }
+
+    .cta-btn {
+        width: 100%;
+    }
+}

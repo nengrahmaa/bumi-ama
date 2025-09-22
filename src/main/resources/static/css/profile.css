@@ -1,0 +1,317 @@
+.profile-container {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.profile-sidebar {
+    flex: 1;
+    max-width: 300px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-right: 20px;
+    text-align: center;
+}
+
+.profile-sidebar img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.profile-info h4 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.profile-info p {
+    margin: 5px 0;
+    color: #777;
+}
+
+.profile-info strong {
+    font-weight: 600;
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+.profile-actions button {
+    background-color: #343a40;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.profile-actions button:hover {
+    background-color: #495057;
+}
+
+.profile-content {
+    flex: 3;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    max-width: 1000px;
+}
+
+.profile-content .section {
+    display: none;
+}
+
+.profile-content .section.active {
+    display: block;
+}
+
+.cta-btn {
+    background-color: #343a40;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.cta-btn:hover {
+    background-color: #495057;
+}
+
+.modal-content {
+    border-radius: 10px;
+}
+
+.modal-header,
+.modal-footer {
+    border: none;
+}
+
+.btn-close {
+    background-color: transparent;
+    border: none;
+}
+
+.btn-primary {
+    background-color: #343a40;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #495057;
+}
+
+.table-container {
+    margin-top: 30px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 15px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: center;
+}
+
+th {
+    background-color: #86a4c3;
+    color: white;
+    font-weight: 600;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+td {
+    background-color: #f8f9fa;
+    color: #333;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:nth-child(even) td {
+    background-color: #f1f1f1;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+td a {
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+td a.btn-warning {
+    background-color: #ffc107;
+    color: white;
+}
+
+td a.btn-warning:hover {
+    background-color: #e0a800;
+}
+
+table {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+
+
+/* Table styling */
+.table-container {
+    margin-top: 30px;
+}
+
+.table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.table th,
+.table td {
+    text-align: center;
+    padding: 10px;
+    border: 1px solid #dee2e6;
+    font-size: 1rem;
+}
+
+.table th {
+    background-color: #151514;
+    color: white;
+}
+
+.table td {
+    background-color: #f8f9fa;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #f2f2f2;
+}
+
+.table-bordered {
+    border: 2px solid #c9daed;
+}
+
+/* Styling untuk section */
+#pengaturan-section {
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Styling untuk judul */
+#pengaturan-section h3 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Styling untuk form */
+#update-profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Styling label */
+#update-profile-form label {
+    font-size: 14px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Styling input field */
+#update-profile-form input[type="text"],
+#update-profile-form input[type="password"],
+#update-profile-form input[type="email"],
+#update-profile-form input[type="tel"] {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #fff;
+    transition: border-color 0.3s;
+}
+
+/* Menambahkan efek focus pada input */
+#update-profile-form input[type="text"]:focus,
+#update-profile-form input[type="password"]:focus,
+#update-profile-form input[type="tel"]:focus,
+#update-profile-form input[type="email"]:focus {
+    border-color: #f5c84c;
+    outline: none;
+}
+
+/* Styling untuk tombol */
+.cta-btn {
+    background-color: #3f4042;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    align-self: center;
+}
+
+/* Efek hover untuk tombol */
+.cta-btn:hover {
+    background-color: #0a427d;
+    transform: translateY(-2px);
+}
+input:invalid {
+    border-color: red;
+}
+
+input:valid {
+    border-color: rgb(128, 215, 128);
+}
+/* Styling untuk input yang tidak bisa diubah (email) */
+#email {
+    background-color: #f1f1f1;
+    cursor: not-allowed;
+}
+
+/* Responsif: Menyesuaikan lebar form di perangkat kecil */
+@media (max-width: 768px) {
+    #pengaturan-section {
+        padding: 20px;
+        max-width: 100%;
+    }
+
+    #update-profile-form {
+        gap: 10px;
+    }
+
+    .cta-btn {
+        width: 100%;
+    }
+}

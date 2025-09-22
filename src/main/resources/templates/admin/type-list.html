@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlaceType | Bumi Ama</title>
+    <link rel="icon" href="/asset/logo.png" type="image/x-icon">
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="/css/default-admin.css">
+    <!-- <style>
+        /* Styling form input and button */
+
+        .search-form .form-control {
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+
+        .search-form .btn {
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+
+        .search-form .btn-primary {
+            background-color: #3a3d40;
+            border: none;
+        }
+
+        .search-form .btn-primary:hover {
+            background-color: #717375;
+        }
+
+        /* Styling back button */
+        #backButtonDiv {
+            margin-top: 15px;
+            display: block;
+        }
+    </style> -->
+</head>
+
+<body>
+    <div class="header">
+        <a href="#" th:href="@{/admin/dashboard}">
+            <h1>Admin Dashboard</h1>
+        </a>
+    </div>
+    <div class="wrapper">
+        <nav class="sidebar">
+            <div class="admin-info">
+                <img src="/asset/ama.jpg" alt="Admin Photo">
+                <h4>Admin Bumi Ama</h4>
+                <p>Neng Rahmawati</p>
+            </div>
+            <div class="balance-info">
+                <h4>Saldo: Rp <span th:text="${user.saldo}">Rp0</span></h4>
+            </div>
+            <div class="sidebar-sticky">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" th:href="@{/admin/categories}">
+                            <i class="fas fa-th-list"></i>
+                            Categories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" th:href="@{/admin/list-placetype}">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Place Types
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" th:href="@{/admin/reservations}">
+                            <i class="fas fa-calendar-alt"></i>
+                            Reservation
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" th:href="@{/admin/customer}">
+                            <i class="fas fa-users"></i> Customer
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/users/logout" onclick="confirmLogout(event)">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <main class="content">
+            <div class="container mt-2">
+                <h1 class="text-center mb-3">PlaceType List</h1>
+
+                <div class="d-flex justify-content-between mb-4">
+                    <!-- Tombol Add Place Type di sebelah kiri -->
+                    <div class="text-start">
+                        <a th:href="@{/add-placeType}" class="btn btn-success">Add Place Type</a>
+                    </div>
+
+                    <!-- Form pencarian di sebelah kanan -->
+                    <form action="#" th:action="@{/admin/list-placetype}" method="get"
+                        class="search-form d-flex p-2 border rounded-3 shadow-sm bg-light" id="searchForm">
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <input type="text" name="categoryName" class="form-control form-control-sm"
+                                placeholder="Search by category name" aria-label="Search by Category name"
+                                th:value="${search}">
+                        </div>
+                        <button type="submit" class="btn btn-primary ms-2 btn-sm">Search</button>
+                    </form>
+                </div>
+
+                <!-- Add Place Type Button -->
+                <!-- Responsive Table Wrapper -->
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>No</th>
+                                <th>Name</th>
+                                <th>Image</th>
+                                <th>Category</th>
+                                <th>Capacity</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Display "No results found" if no place types match search -->
+                            <th:block th:if="${#lists.isEmpty(typeList)}">
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted">No results found.</td>
+                                </tr>
+                            </th:block>
+
+                            <!-- Display place types if available -->
+                            <th:block th:each="type, iterStat : ${typeList}">
+                                <tr>
+                                    <td th:text="${iterStat.count}"></td>
+                                    <td th:text="${type.name}"></td>
+                                    <td>
+                                        <img th:src="@{${type.image}}" alt="Image for ${type.name}"
+                                            class="img-thumbnail" style="max-width: 100px; max-height: 100px;">
+                                    </td>
+                                    <td th:text="${type.category.name}"></td>
+                                    <td th:text="${type.capacity}"></td>
+                                    <td>
+                                        <a th:href="@{/edit-placeType(id=${type.id})}" class="btn btn-warning btn-sm"
+                                            aria-label="Edit Place Type">Edit</a>
+                                        <a th:href="@{/delete-type/{id}(id=${type.id})}" class="btn btn-danger btn-sm"
+                                            aria-label="Delete Place Type"
+                                            onclick="return confirm('Are you sure you want to delete this place type?');">Delete</a>
+                                    </td>
+                                </tr>
+                            </th:block>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/validasi.js"></script>
+
+</body>
+
+</html>

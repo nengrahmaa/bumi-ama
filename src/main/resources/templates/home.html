@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Bumi Ama</title>
+    <link rel="icon" th:href="@{/asset/logo.png}" type="image/x-icon">
+    <!--Bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <!-- css eksternal -->
+    <link rel="stylesheet" href="/css/default-user.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg sticky-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" th:href="@{/users/dashboard}">
+                <img th:src="@{/asset/brand.png}" alt="Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- Outlet link -->
+                    <li class="nav-item"><a class="nav-link" th:href="@{/placeType}">Outlet</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/menu}">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/about}">About</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/users/profile/{id}(id=${user.id})}">Profile</a>
+                    </li>
+                    <li class="nav-item btn btn-dark btn-custom"><a class="nav-link"
+                            th:href="@{/reservation}">Reservasi</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <div id="carouselExampleCaptions" class="carousel slide">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="/asset/sampul/sampul classic.jpeg" class="d-block w-100" alt="Classic">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Bumi Ama Classic</h5>
+                        <p>Family Restaurant to Cherish a Moment and Celebrate Happiness</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="/asset/sampul/sampul signature.jpeg" class="d-block w-100" alt="signature">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Bumi Ama Signature</h5>
+                        <p>The True Celebration of Indonesian Recipes</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="/asset/sampul/sampul heritage.png" class="d-block w-100" alt="heritage">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Bumi Ama Heritage</h5>
+                        <p>Family Restaurant with Authentic West Javanese Culinary</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+
+
+    <div th:replace="fragment/footer :: footer"></div>
+    <button class="scroll-up-btn" id="scrollUpBtn"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
